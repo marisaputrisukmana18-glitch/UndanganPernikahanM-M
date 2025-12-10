@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan - Marisa Putri Sukmana & Muhamad Ibnu Sina</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lora:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f4e4d7 0%, #e8d5c4 50%, #d4c4b0 100%);
+            color: #3d3935;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(139, 111, 71, 0.03) 35px, rgba(139, 111, 71, 0.03) 70px),
+                repeating-linear-gradient(-45deg, transparent, transparent 35px, rgba(139, 111, 71, 0.03) 35px, rgba(139, 111, 71, 0.03) 70px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            margin: 40px 20px;
+            padding: 60px 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            color: #3d3935;
+            animation: fadeInUp 1s ease-out;
+            position: relative;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(139, 111, 71, 0.02) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 111, 71, 0.02) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .section > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            padding: 100px 40px 80px;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&q=80') center/cover;
+            position: relative;
+            margin: 0 20px 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(2px);
+        }
+
+        .header > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-subtitle {
+            font-size: 0.9em;
+            letter-spacing: 4px;
+            color: #3d3935;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+            font-weight: 600;
+        }
+
+        .couple-names {
+            font-family: 'Playfair Display', serif;
+            font-size: 4em;
+            color: #6d5637;
+            font-weight: 700;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            line-height: 1.2;
+        }
+
+        .ampersand {
+            font-size: 1em;
+            color: #8b6f47;
+            display: block;
+            margin: 15px 0;
+        }
+
+        .date-text {
+            font-size: 1.2em;
+            color: #4a3f35;
+            letter-spacing: 3px;
+            margin-top: 25px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+            font-weight: 600;
+        }
+
+        .divider {
+            width: 80px;
+            height: 2px;
+            background: #8b6f47;
+            margin: 30px auto;
+        }
+
+        .divider-dark {
+            width: 80px;
+            height: 2px;
+            background: #8b6f47;
+            margin: 30px auto;
+        }
+
+        .photos-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .photo-item {
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(139, 111, 71, 0.25);
+            border: 5px solid #fff;
+            outline: 2px solid #a68a5c;
+            outline-offset: -8px;
+            animation: fadeInScale 0.8s ease-out forwards;
+            opacity: 0;
+            position: relative;
+        }
+
+        .photo-item::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            border: 1px solid rgba(139, 111, 71, 0.3);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .photo-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(139, 111, 71, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .photo-item:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .photo-item:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .photo-item:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-item:hover img {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        .info-text {
+            text-align: center;
+            color: #4a3f35;
+            line-height: 1.9;
+            margin-bottom: 30px;
+            font-size: 1.05em;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .quran-section {
+            background: linear-gradient(135deg, rgba(139, 111, 71, 0.08) 0%, rgba(166, 138, 92, 0.05) 100%);
+            border: 2px solid #a68a5c;
+            border-left: 5px solid #8b6f47;
+            padding: 35px;
+            margin: 40px 0;
+            text-align: center;
+            position: relative;
+            animation: fadeIn 1.4s ease-out;
+        }
+
+        .quran-section::before {
+            content: '﷽';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff;
+            padding: 0 20px;
+            font-size: 1.5em;
+            color: #8b6f47;
+        }
+
+        .quran-text {
+            font-family: 'Lora', serif;
+            font-size: 1.2em;
+            color: #5d4e3a;
+            line-height: 2;
+            margin-bottom: 20px;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .quran-translation {
+            font-size: 1em;
+            color: #6d5d4f;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .quran-source {
+            font-size: 0.9em;
+            color: #8b6f47;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-top: 20px;
+        }
+
+        .event-box {
+            background: url('https://images.unsplash.com/photo-1606800052052-a08af7148866?w=1200&q=80') center/cover;
+            position: relative;
+            border: 2px solid rgba(139, 111, 71, 0.3);
+            padding: 45px;
+            margin: 25px 0;
+            text-align: center;
+            overflow: hidden;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .event-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+        }
+
+        .event-box::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(139, 111, 71, 0.02) 2px, rgba(139, 111, 71, 0.02) 4px);
+            pointer-events: none;
+        }
+
+        .event-box > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .event-box:nth-child(2) {
+            animation: slideInRight 0.8s ease-out;
+            background-image: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=80');
+        }
+
+        .event-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2em;
+            color: #8b6f47;
+            margin-bottom: 15px;
+            animation: fadeInDown 0.6s ease-out 0.3s both;
+            font-weight: 600;
+        }
+
+        .event-details {
+            color: #5d4e3a;
+            font-size: 1.05em;
+            animation: fadeInUp 0.6s ease-out 0.5s both;
+        }
+
+        .event-details strong {
+            display: block;
+            color: #8b6f47;
+            margin: 10px 0 5px;
+            font-size: 1.1em;
+        }
+
+        .location-box {
+            background: url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&q=80') center/cover;
+            position: relative;
+            border: 2px solid rgba(139, 111, 71, 0.3);
+            padding: 45px;
+            margin: 35px 0;
+            overflow: hidden;
+            animation: zoomIn 1s ease-out;
+        }
+
+        .location-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(10px);
+        }
+
+        .location-box::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(139, 111, 71, 0.02) 3px, rgba(139, 111, 71, 0.02) 6px);
+            pointer-events: none;
+        }
+
+        .location-box > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .location-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            color: #8b6f47;
+            margin-bottom: 12px;
+            animation: fadeInDown 0.6s ease-out 0.3s both;
+            font-weight: 600;
+        }
+
+        .location-address {
+            color: #5d4e3a;
+            margin-bottom: 25px;
+            line-height: 1.8;
+            animation: fadeIn 0.8s ease-out 0.5s both;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: linear-gradient(135deg, #8b6f47 0%, #a68a5c 100%);
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.95em;
+            letter-spacing: 1px;
+            transition: all 0.4s ease;
+            animation: pulse 2s infinite;
+            font-weight: 500;
+            border-radius: 4px;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #a68a5c 0%, #8b6f47 100%);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(139, 111, 71, 0.4);
+            animation: none;
+        }
+
+        .form-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8em;
+            color: #8b6f47;
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease-out;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            animation: slideInUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+
+        label {
+            display: block;
+            color: #5d4e3a;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #d4c4b0;
+            background: #fdfbf9;
+            color: #3d3935;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1em;
+            transition: all 0.3s;
+            border-radius: 4px;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #8b6f47;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(139, 111, 71, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 30px;
+            margin-top: 10px;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: #5d4e3a;
+            font-weight: 500;
+        }
+
+        input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #8b6f47 0%, #a68a5c 100%);
+            color: #fff;
+            border: none;
+            font-size: 1em;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            font-weight: 600;
+            border-radius: 4px;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #a68a5c 0%, #8b6f47 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(139, 111, 71, 0.3);
+        }
+
+        .message-item {
+            background: #fdfbf9;
+            border-left: 4px solid #8b6f47;
+            padding: 22px;
+            margin-bottom: 18px;
+            animation: slideInLeft 0.5s ease-out;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(139, 111, 71, 0.1);
+        }
+
+        .message-name {
+            font-weight: 600;
+            color: #8b6f47;
+            margin-bottom: 6px;
+            font-size: 1.05em;
+        }
+
+        .message-text {
+            color: #5d4e3a;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .footer {
+            padding: 60px 40px;
+            text-align: center;
+            background: linear-gradient(135deg, #8b6f47 0%, #6d5637 100%);
+            backdrop-filter: blur(10px);
+            margin: 40px 20px 0;
+            box-shadow: 0 -10px 40px rgba(139, 111, 71, 0.2);
+        }
+
+        .footer-names {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #fff;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .footer-text {
+            font-size: 0.95em;
+            color: rgba(255,255,255,0.9);
+            line-height: 1.8;
+        }
+
+        .success-message {
+            display: none;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 18px;
+            margin-bottom: 25px;
+            border: 2px solid #4caf50;
+            text-align: center;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #8b6f47 0%, #a68a5c 100%);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(139, 111, 71, 0.4);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, #a68a5c 0%, #8b6f47 100%);
+            box-shadow: 0 8px 25px rgba(139, 111, 71, 0.5);
+        }
+
+        .music-icon {
+            color: #fff;
+            font-size: 24px;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .music-control.playing {
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .couple-names {
+                font-size: 2.2em;
+            }
+
+            .footer-names {
+                font-size: 1.5em;
+            }
+
+            .photos-section {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .section {
+                padding: 40px 25px;
+                margin: 20px 15px;
+            }
+
+            .header {
+                margin: 0 15px 20px;
+                padding: 60px 25px;
+            }
+
+            .radio-group {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .footer {
+                margin: 20px 15px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Music Player -->
+    <div class="music-control" id="musicControl">
+        <span class="music-icon">🎵</span>
+    </div>
+    <audio id="bgMusic" loop>
+        <source src="https://www.youtube.com/watch?v=5JI_p4FSwMA" type="audio/mpeg">
+    </audio>
+
+    <!-- YouTube API untuk extract audio -->
+    <iframe id="ytPlayer" width="0" height="0" src="https://www.youtube.com/embed/5JI_p4FSwMA?start=96&autoplay=1&loop=1&playlist=5JI_p4FSwMA&enablejsapi=1" frameborder="0" allow="autoplay" style="display:none;"></iframe>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <p class="header-subtitle">The Wedding of</p>
+            <div class="divider"></div>
+            <h1 class="couple-names">
+                Marisa Putri Sukmana<br>
+                <span class="ampersand">&</span><br>
+                Muhamad Ibnu Sina
+            </h1>
+            <div class="divider"></div>
+            <p class="date-text">15 Februari 2026</p>
+        </div>
+
+        <!-- Photos & Intro Section -->
+        <div class="section">
+            <div class="photos-section">
+                <div class="photo-item">
+                    <img src="cincinbunga.jpg" alt="Photo 1">
+                </div>
+                <div class="photo-item">
+                    <img src="fotosaya.jpeg" alt="Photo 2">
+                </div>
+                <div class="photo-item">
+                    <img src="fotodua.jpg" alt="Photo 3">
+                </div>
+            </div>
+            
+            <p class="info-text">
+                Dengan memohon rahmat dan ridho Allah SWT<br>
+                Kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami
+            </p>
+            
+            <div class="quran-section">
+                <p class="quran-text">
+                    "Wa min Aayaatihiii an khalaqa lakum min anfusikum azwaajal litaskunuuu ilaihaa wa ja'ala bainakum mawaddataw wa rahmah"
+                </p>
+                <p class="quran-translation">
+                    "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+                </p>
+                <p class="quran-source">— QS. Ar-Rum: 21 —</p>
+            </div>
+            
+            <div class="divider-dark"></div>
+        </div>
+
+        <!-- Event Section -->
+        <div class="section">
+            <div class="event-box">
+                <h3 class="event-title">Akad Nikah</h3>
+                <div class="event-details">
+                    <strong>Minggu, 15 Februari 2026</strong>
+                    Pukul 08.00 - 10.00 WIB
+                </div>
+            </div>
+
+            <div class="event-box">
+                <h3 class="event-title">Resepsi</h3>
+                <div class="event-details">
+                    <strong>Minggu, 15 Februari 2026</strong>
+                    Pukul 11.00 - 14.00 WIB
+                </div>
+            </div>
+
+            <div class="location-box">
+                <p class="location-name">Pantai Cibereum</p>
+                <p class="location-address">
+                    Jl. Raya Karang Bolong<br>
+                    Cibereum, Anyer, Serang<br>
+                    Banten 42466
+                </p>
+                <a href="https://maps.google.com/?q=Pantai+Cibereum+Anyer" class="btn" target="_blank">Lihat Lokasi</a>
+            </div>
+        </div>
+
+        <!-- RSVP Form -->
+        <div class="section">
+            <h2 class="form-title">Konfirmasi Kehadiran</h2>
+            <div class="divider-dark"></div>
+            
+            <div id="successMessage" class="success-message">
+                ✓ Terima kasih! Konfirmasi Anda telah berhasil dikirim.
+            </div>
+
+            <form id="rsvpForm">
+                <div class="form-group">
+                    <label>Nama Lengkap *</label>
+                    <input type="text" id="name" required placeholder="Masukkan nama Anda">
+                </div>
+
+                <div class="form-group">
+                    <label>Konfirmasi Kehadiran *</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="attendance" value="hadir" required>
+                            <span>Hadir</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="attendance" value="tidak-hadir">
+                            <span>Tidak Hadir</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="attendance" value="ragu">
+                            <span>Masih Ragu</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Jumlah Tamu</label>
+                    <select id="guestCount">
+                        <option value="1">1 Orang</option>
+                        <option value="2">2 Orang</option>
+                        <option value="3">3 Orang</option>
+                        <option value="4">4 Orang</option>
+                        <option value="5">5+ Orang</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Pesan & Doa</label>
+                    <textarea id="message" placeholder="Tulis pesan atau doa untuk kami..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Kirim Konfirmasi</button>
+            </form>
+        </div>
+
+        <!-- Messages Section -->
+        <div class="section">
+            <h2 class="form-title">Pesan dari Tamu</h2>
+            <div class="divider-dark"></div>
+            
+            <div id="messagesList">
+                <!-- Pesan akan muncul di sini setelah tamu mengirim -->
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p class="footer-names">Marisa Putri Sukmana & Muhamad Ibnu Sina</p>
+            <p class="footer-text">
+                Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i<br>
+                berkenan hadir untuk memberikan doa restu
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // YouTube Player Control
+        let player;
+        let isPlaying = false;
+        const musicControl = document.getElementById('musicControl');
+
+        // Load YouTube IFrame API
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('ytPlayer', {
+                events: {
+                    'onReady': onPlayerReady,
+                    'onStateChange': onPlayerStateChange
+                },
+                playerVars: {
+                    'start': 96, // Start at 1:36
+                    'autoplay': 1,
+                    'loop': 1,
+                    'playlist': '5JI_p4FSwMA'
+                }
+            });
+        }
+
+        function onPlayerReady(event) {
+            event.target.setVolume(30);
+            event.target.playVideo();
+            isPlaying = true;
+            musicControl.classList.add('playing');
+        }
+
+        function onPlayerStateChange(event) {
+            if (event.data == YT.PlayerState.PLAYING) {
+                isPlaying = true;
+                musicControl.classList.add('playing');
+            } else if (event.data == YT.PlayerState.PAUSED) {
+                isPlaying = false;
+                musicControl.classList.remove('playing');
+            }
+        }
+
+        // Load YouTube API script
+        const tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        const firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        // Toggle music on button click
+        musicControl.addEventListener('click', () => {
+            if (!player) return;
+            
+            if (isPlaying) {
+                player.pauseVideo();
+            } else {
+                player.playVideo();
+            }
+        });
+
+        // Form handling
+        const form = document.getElementById('rsvpForm');
+        const successMessage = document.getElementById('successMessage');
+        const messagesList = document.getElementById('messagesList');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const attendance = document.querySelector('input[name="attendance"]:checked').value;
+            const guestCount = document.getElementById('guestCount').value;
+            const message = document.getElementById('message').value;
+
+            const guestData = {
+                name: name,
+                attendance: attendance,
+                guestCount: guestCount,
+                message: message,
+                timestamp: new Date().toISOString()
+            };
+
+            // Display message if exists
+            if (message.trim() !== '') {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message-item';
+                messageDiv.innerHTML = `
+                    <div class="message-name">${name}</div>
+                    <div class="message-text">${message}</div>
+                `;
+                messagesList.insertBefore(messageDiv, messagesList.firstChild);
+            }
+
+            // Show success message
+            successMessage.style.display = 'block';
+            
+            // Reset form
+            form.reset();
+
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 5000);
+
+            console.log('Data Tamu:', guestData);
+        });
+    </script>
+</body>
+</html>
